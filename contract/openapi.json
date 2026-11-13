@@ -13171,7 +13171,7 @@
               },
               "code": {
                 "type": "string",
-                "description": "Error code. Branch on this value, not on `message`. 400 codes include `invalid_request_error`, `missing_required_parameter`, `invalid_value`, `invalid_image_url`, `unsupported_model_capability`, `unpriceable_selection` and `invalid_response_format_type`. For `invalid_response_format_type` (`param`: `response_format`), set `response_format.type` to `text`, `json_object`, or `json_schema`; with `json_schema`, also send `json_schema` with `name` and `schema`."
+                "description": "Error code. Branch on this value, not on `message`. 400 codes include `invalid_request_error`, `missing_required_parameter`, `invalid_value`, `invalid_image_url`, `unsupported_model_capability`, `unpriceable_selection` and `invalid_response_format_type`. For `invalid_response_format_type` (`param`: `response_format`), send `response_format` as an object: a string, array, number or explicit `null` is rejected as not an object; set `response_format.type` to `text`, `json_object`, or `json_schema`; with `json_schema`, also send `json_schema` with `name` and `schema`."
               },
               "param": {
                 "type": "string",
