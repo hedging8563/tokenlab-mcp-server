@@ -6,7 +6,7 @@
     "openapi": "3.1.0",
     "title": "TokenLab AI Gateway",
     "version": "1.0.0",
-    "sha256": "1b561861e81bf079aec494404b51f95ca52a225b46b622f1df4d19df0d804753"
+    "sha256": "4dc9f47be29d5b224ade8951810f44aba83320a53a533f1f1079350f4456a17f"
   },
   "default_profile": "core",
   "profiles": [
