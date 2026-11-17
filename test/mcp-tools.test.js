@@ -396,7 +396,7 @@ test("strict schema mode remains provider-valid and decodes canonical arguments"
   const listed = await client.listTools();
   const { tools } = listed;
 
-  assert.equal(tools.length, 89);
+  assert.equal(tools.length, 83);
   assert.ok(
     Buffer.byteLength(JSON.stringify(listed)) <= manifest.profile_config.full.compatibility_budget.max_tools_list_bytes,
     "full strict tools/list must remain inside its compatibility byte budget"
@@ -491,7 +491,7 @@ test("survives the OpenCode Google AI SDK tool conversion used by Gemini", async
   });
 
   const declarations = requestBody.tools[0].functionDeclarations;
-  assert.equal(declarations.length, 89);
+  assert.equal(declarations.length, 83);
   assert.ok(
     Buffer.byteLength(JSON.stringify(requestBody.tools))
       <= manifest.profile_config.full.compatibility_budget.max_gemini_declarations_bytes,

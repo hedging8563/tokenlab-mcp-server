@@ -1862,7 +1862,7 @@
           "Anthropic"
         ],
         "summary": "Count message tokens (Anthropic-compatible)",
-        "description": "Counts the input tokens of a Messages-format request without creating a response. Authentication is required; the call is not billed. The count is for planning; the charge for the real request comes from its usage. TokenLab prefers a count from the model's own counter. When that is not available, it returns a local estimate and sets the response header `X-TokenLab-Count-Tokens-Source: local_estimate`. Authentication, permission and input errors are still errors. A request that references `file_id` content needs the model's own counter and returns 503 when none is available.",
+        "description": "Counts the input tokens of a Messages-format request without creating a response. Authentication is required; the call is not billed. The count is for planning; the charge for the real request comes from its usage. TokenLab prefers a count from the model's own counter. When that is not available, it returns a local estimate and sets the response header `X-TokenLab-Count-Tokens-Source: local_estimate`. Authentication, permission and input errors are still errors. Content that references an Anthropic `file_id` is not supported and returns 400.",
         "operationId": "countAnthropicMessageTokens",
         "requestBody": {
           "required": true,
@@ -1918,388 +1918,6 @@
             "$ref": "#/components/responses/AnthropicError"
           },
           "503": {
-            "$ref": "#/components/responses/AnthropicError"
-          }
-        }
-      }
-    },
-    "/v1/messages/batches": {
-      "post": {
-        "tags": [
-          "Anthropic"
-        ],
-        "summary": "Create message batch (Anthropic-compatible)",
-        "description": "Creates a native Anthropic Message Batch. Each item in `requests` has a unique `custom_id` and the same `params` as `/v1/messages`. Items cannot use `speed: \"fast\"`. Every model in the batch must be available for batches; otherwise the request is rejected with 400. TokenLab reserves the estimated cost when the batch is created and returns 402 when the balance cannot cover it. If an item references `file_id` content, send the header `anthropic-beta: files-api-2025-04-14`.",
-        "operationId": "createAnthropicMessageBatch",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AnthropicMessageBatchCreateRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Created message batch",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AnthropicMessageBatch"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "401": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "402": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "403": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "409": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "429": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "500": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "502": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "503": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "504": {
-            "$ref": "#/components/responses/AnthropicError"
-          }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/DeliveryPolicy"
-          },
-          {
-            "$ref": "#/components/parameters/IdempotencyKeyTask"
-          }
-        ]
-      },
-      "get": {
-        "tags": [
-          "Anthropic"
-        ],
-        "summary": "List message batches (Anthropic-compatible)",
-        "description": "Lists the Message Batches that the current organization created through this API, newest first. Use `after_id` or `before_id` (not both) to page.",
-        "operationId": "listAnthropicMessageBatches",
-        "parameters": [
-          {
-            "name": "before_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Return batches before this batch id. Cannot be combined with `after_id`."
-          },
-          {
-            "name": "after_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Return batches after this batch id. Cannot be combined with `before_id`."
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 1000,
-              "default": 20
-            },
-            "description": "Maximum number of batches to return"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Message batch list",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AnthropicMessageBatchListResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "401": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "402": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "403": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "429": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "500": {
-            "$ref": "#/components/responses/AnthropicError"
-          }
-        }
-      }
-    },
-    "/v1/messages/batches/{message_batch_id}": {
-      "get": {
-        "tags": [
-          "Anthropic"
-        ],
-        "summary": "Retrieve message batch (Anthropic-compatible)",
-        "description": "Retrieves the status and metadata for a Message Batch that the current organization created. Returns 404 when the batch does not exist or was deleted.",
-        "operationId": "retrieveAnthropicMessageBatch",
-        "parameters": [
-          {
-            "name": "message_batch_id",
-            "in": "path",
-            "required": true,
-            "description": "Message batch identifier",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Message batch",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AnthropicMessageBatch"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "401": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "402": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "403": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "404": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "409": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "429": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "500": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "502": {
-            "$ref": "#/components/responses/AnthropicError"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Anthropic"
-        ],
-        "summary": "Delete message batch (Anthropic-compatible)",
-        "description": "Deletes a Message Batch that has ended and whose usage TokenLab has settled. Returns 409 before that point, so a batch that is still processing must be cancelled first or must finish. After deletion the batch and its results are no longer available (404).",
-        "operationId": "deleteAnthropicMessageBatch",
-        "parameters": [
-          {
-            "name": "message_batch_id",
-            "in": "path",
-            "required": true,
-            "description": "Message batch identifier",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Deleted message batch",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AnthropicDeletedMessageBatch"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "401": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "402": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "403": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "404": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "409": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "429": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "500": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "502": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "503": {
-            "$ref": "#/components/responses/AnthropicError"
-          }
-        }
-      }
-    },
-    "/v1/messages/batches/{message_batch_id}/results": {
-      "get": {
-        "tags": [
-          "Anthropic"
-        ],
-        "summary": "Retrieve message batch results (Anthropic-compatible)",
-        "description": "Streams the results of a Message Batch as JSONL, one line per request: `{\"custom_id\": \"...\", \"result\": {\"type\": \"succeeded | errored | canceled | expired\", ...}}`. Line order is not guaranteed; match lines by `custom_id`. Read results after `processing_status` is `ended`.",
-        "operationId": "retrieveAnthropicMessageBatchResults",
-        "parameters": [
-          {
-            "name": "message_batch_id",
-            "in": "path",
-            "required": true,
-            "description": "Message batch identifier",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Message batch results in JSONL format",
-            "content": {
-              "application/x-ndjson": {
-                "schema": {
-                  "type": "string",
-                  "description": "Newline-delimited JSON result records"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "401": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "402": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "403": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "404": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "409": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "429": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "500": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "502": {
-            "$ref": "#/components/responses/AnthropicError"
-          }
-        }
-      }
-    },
-    "/v1/messages/batches/{message_batch_id}/cancel": {
-      "post": {
-        "tags": [
-          "Anthropic"
-        ],
-        "summary": "Cancel message batch (Anthropic-compatible)",
-        "description": "Requests cancellation of a Message Batch that is still processing. The response shows the current state: `processing_status` is usually `canceling`, and requests already running can still finish. A batch that has already ended is returned unchanged.",
-        "operationId": "cancelAnthropicMessageBatch",
-        "parameters": [
-          {
-            "name": "message_batch_id",
-            "in": "path",
-            "required": true,
-            "description": "Message batch identifier",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Message batch after the cancel request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AnthropicMessageBatch"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "401": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "402": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "403": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "404": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "409": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "429": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "500": {
-            "$ref": "#/components/responses/AnthropicError"
-          },
-          "502": {
             "$ref": "#/components/responses/AnthropicError"
           }
         }
@@ -4564,19 +4182,8 @@
           "Files"
         ],
         "summary": "Upload file",
-        "description": "Uploads a TokenLab/OpenAI-compatible batch or image file. With anthropic-beta: files-api-2025-04-14, uploads an Anthropic Files resource without a purpose field and returns Anthropic file metadata.",
+        "description": "Uploads a TokenLab/OpenAI-compatible batch or image file.",
         "operationId": "uploadFile",
-        "parameters": [
-          {
-            "name": "anthropic-beta",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Include files-api-2025-04-14 to use Anthropic Files API mode."
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4599,7 +4206,7 @@
                       "user_data",
                       "vision"
                     ],
-                    "description": "Required in TokenLab/OpenAI-compatible mode: use batch for Batch API JSONL files, or user_data/vision for image edits. Omit in Anthropic Files mode."
+                    "description": "Use batch for Batch API JSONL files, or user_data/vision for image edits."
                   },
                   "model": {
                     "type": "string",
@@ -4629,14 +4236,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/FileObject"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AnthropicFileObject"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/FileObject"
                 }
               }
             }
@@ -4648,7 +4248,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "413": {
-            "description": "File too large: batch files up to 200 MiB, image files up to 50 MiB, Anthropic Files up to 500 MB",
+            "description": "File too large: batch files up to 200 MiB, image files up to 50 MiB",
             "content": {
               "application/json": {
                 "schema": {
@@ -4669,7 +4269,7 @@
           {
             "name": "limit",
             "in": "query",
-            "description": "Number of files to return. 1 to 10,000 (default 10,000) for batch and image files; 1 to 1,000 (default 20) in Anthropic Files mode.",
+            "description": "Number of files to return, 1 to 10,000 (default 10,000).",
             "schema": {
               "type": "integer",
               "minimum": 1,
@@ -4684,30 +4284,6 @@
             }
           },
           {
-            "name": "after_id",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Anthropic Files cursor. Return files after this public file id. Requires the Anthropic Files beta header and cannot be combined with before_id."
-          },
-          {
-            "name": "before_id",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Anthropic Files cursor. Return files before this public file id. Requires the Anthropic Files beta header and cannot be combined with after_id."
-          },
-          {
-            "name": "scope_id",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Reserved Anthropic Files scope cursor. TokenLab currently returns an explicit unsupported error rather than silently ignoring this value."
-          },
-          {
             "name": "purpose",
             "in": "query",
             "schema": {
@@ -4719,16 +4295,7 @@
                 "vision"
               ]
             },
-            "description": "Optional file purpose filter. batch and batch_output cover Batch API files; user_data and vision cover TokenLab image/reference file bindings. Anthropic Files API mode is selected by Anthropic headers rather than this query parameter."
-          },
-          {
-            "name": "anthropic-beta",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Include files-api-2025-04-14 to use Anthropic Files API mode."
+            "description": "Optional file purpose filter. batch and batch_output cover Batch API files; user_data and vision cover TokenLab image/reference file bindings."
           }
         ],
         "responses": {
@@ -4737,14 +4304,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/FileListResponse"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AnthropicFileListResponse"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/FileListResponse"
                 }
               }
             }
@@ -4770,15 +4330,6 @@
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "name": "anthropic-beta",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Include files-api-2025-04-14 to use Anthropic Files API mode."
           }
         ],
         "responses": {
@@ -4787,14 +4338,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/FileObject"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AnthropicFileObject"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/FileObject"
                 }
               }
             }
@@ -4819,7 +4363,7 @@
           "Files"
         ],
         "summary": "Delete file",
-        "description": "Deletes a batch file or a bound image/reference file. When the request includes anthropic-beta: files-api-2025-04-14, the route uses Anthropic Files API mode for the bound workspace.",
+        "description": "Deletes a batch file or a bound image/reference file.",
         "operationId": "deleteFile",
         "parameters": [
           {
@@ -4830,15 +4374,6 @@
               "type": "string"
             },
             "description": "File ID returned by the Files API."
-          },
-          {
-            "name": "anthropic-beta",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Include files-api-2025-04-14 to use Anthropic Files API mode."
           }
         ],
         "responses": {
@@ -4847,14 +4382,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/FileDeletedObject"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AnthropicDeletedFile"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/FileDeletedObject"
                 }
               }
             }
@@ -13420,7 +12948,7 @@
                             "properties": {
                               "type": {
                                 "type": "string",
-                                "description": "`base64`, `url`, or `file` (with `file_id`; needs the `anthropic-beta: files-api-2025-04-14` header)."
+                                "description": "`base64` or `url`. Content that references an Anthropic `file_id` is not supported."
                               },
                               "media_type": {
                                 "type": "string"
@@ -14893,120 +14421,6 @@
           }
         }
       },
-      "AnthropicFileObject": {
-        "type": "object",
-        "required": [
-          "id",
-          "type",
-          "filename",
-          "mime_type",
-          "size_bytes",
-          "created_at"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "file_01ABC123"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "file"
-            ]
-          },
-          "filename": {
-            "type": "string"
-          },
-          "mime_type": {
-            "type": "string"
-          },
-          "size_bytes": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "downloadable": {
-            "type": "boolean"
-          },
-          "scope": {
-            "type": [
-              "object",
-              "null"
-            ],
-            "required": [
-              "id",
-              "type"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "type": {
-                "type": "string",
-                "enum": [
-                  "session"
-                ]
-              }
-            },
-            "additionalProperties": true
-          }
-        },
-        "additionalProperties": true
-      },
-      "AnthropicFileListResponse": {
-        "type": "object",
-        "required": [
-          "data",
-          "first_id",
-          "last_id",
-          "has_more"
-        ],
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AnthropicFileObject"
-            }
-          },
-          "first_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "last_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "has_more": {
-            "type": "boolean"
-          }
-        },
-        "additionalProperties": true
-      },
-      "AnthropicDeletedFile": {
-        "type": "object",
-        "required": [
-          "id"
-        ],
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "file_deleted"
-            ]
-          }
-        },
-        "additionalProperties": true
-      },
       "BatchRequestCounts": {
         "type": "object",
         "required": [
@@ -15717,132 +15131,6 @@
         },
         "additionalProperties": true
       },
-      "AnthropicMessageBatchCreateRequest": {
-        "type": "object",
-        "required": [
-          "requests"
-        ],
-        "properties": {
-          "requests": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 100000,
-            "items": {
-              "type": "object",
-              "required": [
-                "custom_id",
-                "params"
-              ],
-              "properties": {
-                "custom_id": {
-                  "type": "string",
-                  "pattern": "^[a-zA-Z0-9_-]{1,64}$",
-                  "description": "Client-supplied identifier for this batch item. 1 to 64 letters, digits, underscores, or hyphens. Must be unique within the batch.",
-                  "example": "request-1"
-                },
-                "params": {
-                  "$ref": "#/components/schemas/AnthropicMessagesRequest"
-                }
-              },
-              "additionalProperties": true
-            }
-          }
-        },
-        "additionalProperties": true
-      },
-      "AnthropicMessageBatch": {
-        "type": "object",
-        "description": "Anthropic-compatible message batch object.",
-        "required": [
-          "id",
-          "type",
-          "processing_status",
-          "request_counts",
-          "ended_at",
-          "created_at",
-          "expires_at",
-          "cancel_initiated_at",
-          "archived_at",
-          "results_url"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Message batch identifier",
-            "example": "msgbatch_01ABC123"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "message_batch"
-            ]
-          },
-          "processing_status": {
-            "type": "string",
-            "description": "Current processing status for the batch: `in_progress`, `canceling`, or `ended`.",
-            "example": "in_progress"
-          },
-          "request_counts": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Number of requests in each state.",
-            "properties": {
-              "processing": {
-                "type": "integer"
-              },
-              "succeeded": {
-                "type": "integer"
-              },
-              "errored": {
-                "type": "integer"
-              },
-              "canceled": {
-                "type": "integer"
-              },
-              "expired": {
-                "type": "integer"
-              }
-            }
-          },
-          "ended_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "ISO timestamp when processing ended, when available"
-          },
-          "created_at": {
-            "type": "string",
-            "description": "ISO timestamp when the batch was created, when available"
-          },
-          "expires_at": {
-            "type": "string",
-            "description": "ISO timestamp when the batch expires, when available"
-          },
-          "cancel_initiated_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "ISO timestamp when cancellation was initiated, when available"
-          },
-          "archived_at": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "ISO timestamp when the batch was archived, when available"
-          },
-          "results_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Results URL, when available"
-          }
-        },
-        "additionalProperties": true
-      },
       "AnthropicErrorResponse": {
         "type": "object",
         "description": "Error body of the Anthropic-compatible endpoints (`/v1/messages` and its sub-resources).",
@@ -15881,59 +15169,6 @@
           "request_id": {
             "type": "string",
             "description": "TokenLab request ID. Also returned in the `request-id` and `X-Request-ID` response headers."
-          }
-        },
-        "additionalProperties": true
-      },
-      "AnthropicDeletedMessageBatch": {
-        "type": "object",
-        "required": [
-          "id",
-          "type"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Deleted Message Batch identifier"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "message_batch_deleted"
-            ]
-          }
-        },
-        "additionalProperties": true
-      },
-      "AnthropicMessageBatchListResponse": {
-        "type": "object",
-        "required": [
-          "data",
-          "has_more",
-          "first_id",
-          "last_id"
-        ],
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AnthropicMessageBatch"
-            }
-          },
-          "has_more": {
-            "type": "boolean"
-          },
-          "first_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "last_id": {
-            "type": [
-              "string",
-              "null"
-            ]
           }
         },
         "additionalProperties": true

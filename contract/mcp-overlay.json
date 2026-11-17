@@ -1167,9 +1167,6 @@
     },
     "listFiles": {
       "input_property_overrides": {
-        "scope_id": {
-          "description": "Reserved scope cursor; returns an explicit unsupported error."
-        },
         "limit": {
           "description": "Files to return."
         }
