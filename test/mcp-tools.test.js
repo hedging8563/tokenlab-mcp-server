@@ -1170,6 +1170,26 @@ test("discovers decision models through the declared catalog category", async (t
   assert.equal(api.requests[0].url, "/v1/models?category=decision&view=compact");
 });
 
+test("advertises destructive updates for webhook and Seedance tools", async (t) => {
+  const client = await startMcpClient(t, { TOKENLAB_MCP_TOOL_PROFILE: "full" });
+  const { tools } = await client.listTools();
+  const hints = new Map(tools.map(({ name, annotations }) => [name, annotations]));
+  for (const name of [
+    "update_webhook",
+    "update_seedance_material_asset",
+    "update_seedance_material_asset_group",
+    "dispatch_volc_compatible_seedance_action_get",
+    "dispatch_volc_compatible_seedance_action_post"
+  ]) {
+    assert.equal(hints.get(name)?.readOnlyHint, false, name);
+    assert.equal(hints.get(name)?.destructiveHint, true, name);
+  }
+  assert.equal(hints.get("dispatch_volc_compatible_seedance_action_get")?.idempotentHint, false);
+  for (const name of ["create_webhook", "create_visual_validate_session", "get_visual_validate_result"]) {
+    assert.equal(hints.get(name)?.destructiveHint, false, name);
+  }
+});
+
 test('webhook tools use a separate workspace management token', async t => {
   const api = await startMockApi(t);
   const client = await startMcpClient(t, { TOKENLAB_API_BASE: api.baseUrl, TOKENLAB_API_KEY: 'sk-inference', TOKENLAB_MANAGEMENT_TOKEN: 'mt-management', TOKENLAB_MCP_TOOL_PROFILE: 'full' });

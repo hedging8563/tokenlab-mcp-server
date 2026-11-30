@@ -5,7 +5,7 @@
     "id": "tokenlab-mcp-server",
     "name": "@tokenlabai/mcp-server",
     "title": "TokenLab MCP Server",
-    "version": "0.6.50",
+    "version": "0.6.51",
     "registry_name": "io.github.hedging8563/tokenlab",
     "source_url": "https://github.com/hedging8563/tokenlab-mcp-server",
     "landing_url": "https://tokenlab.sh/mcp",
@@ -28,7 +28,7 @@
     "title": "TokenLab AI Gateway",
     "version": "1.0.0",
     "sha256": "b6f227deafa81fcf33644e672810cb7be91a7a73e24634fbf0fa5ab5236ea32d",
-    "tool_manifest_sha256": "9a2efec81118a9b05db22296b7ae4d65892cb4a23e82d271f3fdbdcf86d248f6"
+    "tool_manifest_sha256": "69ec4ced13062d15b3d6fc4631abaecd5299a84b7b96d689fff40c47332ab563"
   },
   "profiles": {
     "catalog": {

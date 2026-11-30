@@ -345,7 +345,7 @@ function mergeOperationOverride(base, variant) {
 function annotations(method) {
   return {
     readOnlyHint: method === "GET",
-    destructiveHint: method === "DELETE",
+    destructiveHint: ["PUT", "PATCH", "DELETE"].includes(method),
     idempotentHint: ["GET", "PUT", "DELETE"].includes(method),
     openWorldHint: true
   };
