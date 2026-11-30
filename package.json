@@ -1,7 +1,7 @@
 {
   "name": "@tokenlabai/mcp-server",
-  "version": "0.6.49",
-  "description": "OpenAPI-generated TokenLab MCP server with 32 default and 83 full-profile tools for catalog, native AI, multimodal, and async APIs.",
+  "version": "0.6.50",
+  "description": "OpenAPI-generated TokenLab MCP server with 32 default and 76 full-profile tools for catalog, native AI, multimodal, and async APIs.",
   "type": "module",
   "engines": {
     "node": ">=18.17"

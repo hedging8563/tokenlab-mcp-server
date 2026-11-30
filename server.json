@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.hedging8563/tokenlab",
   "title": "TokenLab MCP Server",
-  "description": "TokenLab MCP server: generate images and video, call models. 32 default and 83 full-profile tools.",
+  "description": "TokenLab MCP server: generate images and video, call models. 32 default and 76 full-profile tools.",
   "repository": {
     "url": "https://github.com/hedging8563/tokenlab-mcp-server",
     "source": "github"
   },
-  "version": "0.6.49",
+  "version": "0.6.50",
   "websiteUrl": "https://tokenlab.sh/mcp",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@tokenlabai/mcp-server",
-      "version": "0.6.49",
+      "version": "0.6.50",
       "transport": {
         "type": "stdio"
       },
