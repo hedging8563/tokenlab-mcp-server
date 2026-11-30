@@ -81,7 +81,6 @@
         "Batches",
         "Text",
         "Decisions",
-        "Worlds",
         "Seedance Volc Compatible",
         "Webhooks"
       ],
@@ -1032,49 +1031,6 @@
         "operation"
       ],
       "description": "Creates a 3D model generation task using Tripo3D. Returns a task ID for polling."
-    },
-    "createWorld": {
-      "task": {
-        "mode": "async",
-        "id_fields": [
-          "task_id",
-          "id"
-        ],
-        "status_field": "status",
-        "poll_url_field": "poll_url",
-        "terminal_statuses": [
-          "completed",
-          "succeeded",
-          "failed",
-          "cancelled",
-          "canceled",
-          "expired"
-        ]
-      },
-      "input_property_overrides": {
-        "permission": {
-          "description": "Optional World Labs permission object."
-        }
-      }
-    },
-    "getWorldStatus": {
-      "task": {
-        "mode": "status",
-        "id_fields": [
-          "task_id",
-          "id"
-        ],
-        "status_field": "status",
-        "poll_url_field": "poll_url",
-        "terminal_statuses": [
-          "completed",
-          "succeeded",
-          "failed",
-          "cancelled",
-          "canceled",
-          "expired"
-        ]
-      }
     },
     "rotateWebhookSecret": {
       "annotations": {

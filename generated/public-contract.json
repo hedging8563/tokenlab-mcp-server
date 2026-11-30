@@ -5,7 +5,7 @@
     "id": "tokenlab-mcp-server",
     "name": "@tokenlabai/mcp-server",
     "title": "TokenLab MCP Server",
-    "version": "0.6.49",
+    "version": "0.6.50",
     "registry_name": "io.github.hedging8563/tokenlab",
     "source_url": "https://github.com/hedging8563/tokenlab-mcp-server",
     "landing_url": "https://tokenlab.sh/mcp",
@@ -27,8 +27,8 @@
     "openapi": "3.1.0",
     "title": "TokenLab AI Gateway",
     "version": "1.0.0",
-    "sha256": "7889ce6ddf19f650f388f49197e269b827a8f5ff36509f14d699e751b6277731",
-    "tool_manifest_sha256": "77343c8afc1a426fcce8ef416425467875c322d6b5a41cb5d4507d72cc625ad2"
+    "sha256": "b6f227deafa81fcf33644e672810cb7be91a7a73e24634fbf0fa5ab5236ea32d",
+    "tool_manifest_sha256": "9a2efec81118a9b05db22296b7ae4d65892cb4a23e82d271f3fdbdcf86d248f6"
   },
   "profiles": {
     "catalog": {
@@ -94,10 +94,10 @@
     "full": {
       "is_default": false,
       "schema_mode": "portable",
-      "endpoint_tools": 81,
+      "endpoint_tools": 74,
       "composite_tools": 2,
-      "total_tools": 83,
-      "input_schema_bytes": 74704,
+      "total_tools": 76,
+      "input_schema_bytes": 70546,
       "max_input_schema_depth": 8,
       "tool_names": [
         "cancel_batch",
@@ -124,14 +124,12 @@
         "create_visual_validate_session",
         "create_volc_compatible_seedance_task",
         "create_webhook",
-        "create_world",
         "delete_file",
         "delete_response",
         "delete_seedance_material_asset",
         "delete_seedance_material_asset_group",
         "delete_volc_compatible_seedance_task",
         "delete_webhook",
-        "delete_world",
         "dispatch_volc_compatible_seedance_action_get",
         "dispatch_volc_compatible_seedance_action_post",
         "edit_image",
@@ -155,9 +153,6 @@
         "get_visual_validate_result",
         "get_volc_compatible_seedance_task",
         "get_webhook",
-        "get_world",
-        "get_world_media_asset",
-        "get_world_status",
         "list_batches",
         "list_files",
         "list_gemini_models",
@@ -167,8 +162,6 @@
         "list_volc_compatible_seedance_tasks",
         "list_webhook_deliveries",
         "list_webhooks",
-        "list_worlds",
-        "prepare_world_media_asset_upload",
         "rerank_documents",
         "retrieve_batch",
         "retrieve_file",
@@ -312,11 +305,9 @@
       "create_image_file",
       "create_music",
       "create_video",
-      "create_world",
       "edit_image",
       "edit_image_file",
-      "get_task_status",
-      "get_world_status"
+      "get_task_status"
     ],
     "resources": [
       {
