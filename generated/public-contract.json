@@ -28,7 +28,7 @@
     "title": "TokenLab AI Gateway",
     "version": "1.0.0",
     "sha256": "b6f227deafa81fcf33644e672810cb7be91a7a73e24634fbf0fa5ab5236ea32d",
-    "tool_manifest_sha256": "c502645e47f0f1d17e9ec67c568cfa51099e2416549992d518d4494107c129a9"
+    "tool_manifest_sha256": "69ec4ced13062d15b3d6fc4631abaecd5299a84b7b96d689fff40c47332ab563"
   },
   "profiles": {
     "catalog": {
