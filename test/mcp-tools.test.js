@@ -1170,6 +1170,17 @@ test("discovers decision models through the declared catalog category", async (t
   assert.equal(api.requests[0].url, "/v1/models?category=decision&view=compact");
 });
 
+test("advertises destructive updates to webhook and material settings", async (t) => {
+  const client = await startMcpClient(t, { TOKENLAB_MCP_TOOL_PROFILE: "full" });
+  const { tools } = await client.listTools();
+  const hints = new Map(tools.map(({ name, annotations }) => [name, annotations]));
+  for (const name of ["update_webhook", "update_seedance_material_asset", "update_seedance_material_asset_group"]) {
+    assert.equal(hints.get(name)?.readOnlyHint, false, name);
+    assert.equal(hints.get(name)?.destructiveHint, true, name);
+  }
+  assert.equal(hints.get("create_webhook")?.destructiveHint, false, "create_webhook");
+});
+
 test('webhook tools use a separate workspace management token', async t => {
   const api = await startMockApi(t);
   const client = await startMcpClient(t, { TOKENLAB_API_BASE: api.baseUrl, TOKENLAB_API_KEY: 'sk-inference', TOKENLAB_MANAGEMENT_TOKEN: 'mt-management', TOKENLAB_MCP_TOOL_PROFILE: 'full' });
